@@ -26,6 +26,16 @@ SplitFibration/TwoCatSplitDispSetCat.v
 SplitFibration/BicatSplitDispSetCat.v
 SplitFibration/Externalisation.v
 
+HigherOrderLogic/HOL.v
+HigherOrderLogic/HOLFunctions.v
+HigherOrderLogic/WeakTriposInterpretation.v
+HigherOrderLogic/PreorderTriposInterpretation.v
+HigherOrderLogic/CompletionInterpretation.v
+HigherOrderLogic/TriposToTopos/Translation.v
+HigherOrderLogic/TriposToTopos/Interpretation.v
+HigherOrderLogic/TriposToTopos/Correctness.v
+HigherOrderLogic/Statements.v
+
 Types/LinearCompCat.v
 
 Basics/CombinatoryAlgebra.v
@@ -50,7 +60,6 @@ Assemblies/DependentAssembly.v
 Assemblies/LinearAssembly.v
 Assemblies/LinearAssemblyMonoidal.v
 
-Types/RealizabilityTripos.v
 Types/DependentSums.v
 Types/DependentProducts.v
 Types/FiberAssembly.v
@@ -71,3 +80,6 @@ Logic/FiberMonoidal.v
 Logic/LinearLogic.v
 
 Types/RealizabilityCompCat.v
+
+RealizabilityTopos/RealizabilityTripos.v
+RealizabilityTopos/Construction.v

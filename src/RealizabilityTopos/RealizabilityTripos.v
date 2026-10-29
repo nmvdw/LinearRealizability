@@ -10,7 +10,6 @@
  5. The realizability first-order preorder hyperdoctrine
  6. The realizability preorder tripos
  7. The natural numbers in the realizability preorder tripos
- 8. The realizability topos
 
  *)
 Require Import UniMath.MoreFoundations.All.
@@ -636,35 +635,12 @@ Section RealizabilityTripos.
     - exact realizability_preorder_tripos_nats_data.
     - exact realizability_preorder_tripos_nats_axioms.
   Defined.
-  
-  (** * 8. The realizability topos *)
-  Definition realizability_weak_tripos
-    : weak_tripos
-    := tripos_completion realizability_preorder_tripos.
 
-  Definition realizability_topos
-    : Topos
-    := weak_tripos_to_topos realizability_weak_tripos.
-
-  Definition realizability_topos_NNO
-    : NNO (Topos_Terminal realizability_topos)
-    := preorder_tripos_to_topos_NNO
-         realizability_preorder_tripos
-         realizability_preorder_tripos_nats.
-
-  Definition realizability_topos_internal_logic
-    : first_order_hyperdoctrine
-    := per_subobject_first_order_hyperdoctrine realizability_weak_tripos.
-
-  Local Open Scope hd.
-  
-  Definition realizability_topos_proof_from_tripos
-             {Γ : ty realizability_topos_internal_logic}
-             {Δ φ : form Γ}
-             (p : per_subobject_to_form Δ ⊢ per_subobject_to_form φ)
-    : Δ ⊢ φ.
+  Definition realizability_preorder_tripos_with_nats
+    : preorder_tripos_with_nats.
   Proof.
-    use per_subobject_mor_law_over_id.
-    exact p.
-  Qed.
+    use make_preorder_tripos_with_nats.
+    - exact realizability_preorder_tripos.
+    - exact realizability_preorder_tripos_nats.
+  Defined.  
 End RealizabilityTripos.
