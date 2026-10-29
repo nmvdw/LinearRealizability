@@ -1,6 +1,6 @@
 (**
 
- The realizability tripos
+ The realizability topos
 
  We construct the realizability topos, and we give a reduction of the internal logic of
  the realizability topos to the corresponding realizability pretripos.
