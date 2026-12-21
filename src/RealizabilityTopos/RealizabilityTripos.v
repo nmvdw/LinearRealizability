@@ -34,6 +34,7 @@ Require Import UniMath.CategoryTheory.ElementaryTopos.
 Require Import UniMath.CategoryTheory.Hyperdoctrines.Hyperdoctrine.
 Require Import UniMath.CategoryTheory.Hyperdoctrines.FirstOrderHyperdoctrine.
 Require Import UniMath.CategoryTheory.Hyperdoctrines.FirstOrderHyperdoctrineChosen.
+Require Import UniMath.CategoryTheory.Hyperdoctrines.PreorderHyperdoctrineSubst.
 Require Import UniMath.CategoryTheory.Hyperdoctrines.HyperdoctrineNat.
 Require Import UniMath.CategoryTheory.Hyperdoctrines.Tripos.
 Require Import UniMath.CategoryTheory.Hyperdoctrines.TriposToTopos.
@@ -566,6 +567,17 @@ Section RealizabilityTripos.
     - exact existential_quantifiers_realizability.
     - exact equality_formulas_realizability.
   Defined.
+
+  Proposition realizability_first_order_preoder_hyperdoctrine_subst_laws
+    : first_order_preorder_hyperdoctrine_subst_law
+        realizability_first_order_preoder_hyperdoctrine.
+  Proof.
+    repeat split.
+    intro Γ.
+    cbn.
+    do 2 use funspace_isaset.
+    exact isasethProp.
+  Qed.
 
   (** * 6. The realizability preorder tripos *)
   Definition is_preorder_tripos_realizability

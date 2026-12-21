@@ -63,31 +63,18 @@ Section RealizabilityTopos.
          (realizability_preorder_tripos A)
          (realizability_preorder_tripos_nats A).
 
+  Definition univalent_realizability_topos
+    : univalent_Topos
+    := weak_tripos_to_univalent_topos realizability_weak_tripos.
+
+  Definition univalent_realizability_topos_NNO
+    : NNO (Topos_Terminal univalent_realizability_topos)
+    := preorder_tripos_to_univalent_topos_NNO
+         (realizability_preorder_tripos A)
+         (realizability_preorder_tripos_nats A).
+
   (** * 2. The internal logic *)
   Definition realizability_topos_internal_logic
     : weak_tripos_with_nats
     := per_subobject_weak_tripos_with_nats realizability_weak_tripos_with_nats.
-
-  Local Open Scope hd.
-  Local Open Scope hol.
-  
-  Proposition realizability_topos_validity
-              {Γ : TyF hSet}
-              (φ : FormF Γ)
-              (p : preorder_tripos_nats_validity
-                     (realizability_preorder_tripos_with_nats A) 
-                     (λ z, z)
-                     (tripos_to_topos_def realizability_weak_tripos_with_nats Γ
-                      ⇒ tripos_to_topos_Form realizability_weak_tripos_with_nats φ))
-    : realizability_weak_tripos_with_nats ⊨ φ.
-  Proof.
-    use (@tripos_to_topos_soundness
-           realizability_weak_tripos_with_nats
-           Γ φ).
-    use (@validity_completion
-           hSet
-           (realizability_preorder_tripos_with_nats A)
-           (λ z, z)).
-    exact p.
-  Qed.     
 End RealizabilityTopos.

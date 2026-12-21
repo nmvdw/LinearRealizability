@@ -51,7 +51,7 @@ Section TriposToToposHOL.
   (** * 1. Interpretation of types *)
   Definition interpret_ty_tripos_to_topos_per
              (A : TyF B)
-    : per (interpret_ty_weak_tripos H I (TyF_to_Ty H A)).
+    : per (interpret_ty_weak_tripos H I (TyF_to_Ty B A)).
   Proof.
     induction A as [ b | | | A IHA | A₁ IHA₁ A₂ IHA₂ | A₁ IHA₁ A₂ IHA₂ ].
     - (* Base b *)
@@ -76,7 +76,7 @@ Section TriposToToposHOL.
              (A : TyF B)
     : partial_setoid H
     := make_partial_setoid
-         (interpret_ty_weak_tripos H I (TyF_to_Ty H A))
+         (interpret_ty_weak_tripos H I (TyF_to_Ty B A))
          (interpret_ty_tripos_to_topos_per A).
 
   (** * 2. Interpretation of terms *)
@@ -328,6 +328,14 @@ Section TriposToToposHOL.
         (id_partial_setoid_morphism _)
         (per_subobject_truth _ _)
         (interpret_form_tripos_to_topos φ).
+
+  Proposition isaprop_validity_tripos_to_topos
+              {Γ : TyF B}
+              (φ : FormF Γ)
+    : isaprop (validity_tripos_to_topos φ).
+  Proof.
+    exact (isaprop_per_subobject_mor_law _ _ _).
+  Qed.
 End TriposToToposHOL.
 
 Notation "H ⊨ φ" := (@validity_tripos_to_topos H _ φ) (at level 100) : hyperdoctrine.

@@ -23,6 +23,7 @@
  13. It is a tripos
  14. The comprehension functor
  15. Functional completeness
+ 16. Natural numbers
 
  *)
 Require Import UniMath.MoreFoundations.All.
@@ -44,7 +45,10 @@ Require Import UniMath.CategoryTheory.DisplayedCats.Fiberwise.FiberwiseCartesian
 Require Import UniMath.CategoryTheory.Hyperdoctrines.Hyperdoctrine.
 Require Import UniMath.CategoryTheory.Hyperdoctrines.FirstOrderHyperdoctrine.
 Require Import UniMath.CategoryTheory.Hyperdoctrines.FirstOrderHyperdoctrineChosen.
+Require Import UniMath.CategoryTheory.Hyperdoctrines.HyperdoctrineNat.
 Require Import UniMath.CategoryTheory.Hyperdoctrines.Tripos.
+Require Import UniMath.CategoryTheory.Hyperdoctrines.Completion.Construction.
+Require Import UniMath.CategoryTheory.Hyperdoctrines.Completion.Naturals.
 Require Import UniMath.CategoryTheory.Monoidal.Categories.
 Require Import UniMath.CategoryTheory.Monoidal.Structure.Symmetric.
 Require Import UniMath.CategoryTheory.Monoidal.Examples.CartesianMonoidal.
@@ -525,6 +529,10 @@ Section CartesianLogic.
        apply idpath).
   Defined.
 
+  Definition assembly_prop_weak_tripos
+    : weak_tripos
+    := tripos_completion assembly_prop_preorder_tripos.  
+
   (** * 14. The comprehension functor *)
   Definition assembly_prop_comprehension_functor_ob
              {Γ : cat_of_assembly A}
@@ -929,4 +937,53 @@ Section CartesianLogic.
         exact (pr2 p).
     Qed.
   End FunctionalCompleteness.
+
+  (** * 16. Natural numbers *)
+  Definition assembly_prop_nats_data
+    : first_order_preorder_hyperdoctrine_nats_data
+        assembly_prop_first_order_preorder_hyperdoctrine.
+  Proof.
+    use make_first_order_preorder_hyperdoctrine_nats_data.
+    - exact (nat_assembly A).
+    - exact (nat_assembly_Z A).
+    - exact (nat_assembly_S A).
+  Defined.
+
+  Proposition assembly_prop_nats_axioms
+    : first_order_preorder_hyperdoctrine_nats_axioms
+        assembly_prop_nats_data.
+  Proof.
+    split.
+    - use (make_assembly_prop_proof I) ; cbn.
+      intros [] a₁ a₂ [] [] n a₃ p a₄ [ q r ].
+      refine (negpathssx0 n _).
+      exact q.
+    - use (make_assembly_prop_proof I) ; cbn.
+      intros [] a₁ a₂ [] [] n a₃ p m a₄ q a₅ [ r [] ].
+      refine (_ ,, tt).
+      use invmaponpathsS.
+      exact r.
+  Qed.
+  
+  Definition assembly_prop_nats
+    : first_order_preorder_hyperdoctrine_nats
+        assembly_prop_first_order_preorder_hyperdoctrine.
+  Proof.
+    simple refine (_ ,, _).
+    - exact assembly_prop_nats_data.
+    - exact assembly_prop_nats_axioms.
+  Defined.
+
+  Definition assembly_prop_preorder_tripos_with_nats
+    : preorder_tripos_with_nats.
+  Proof.
+    use make_preorder_tripos_with_nats.
+    - exact assembly_prop_preorder_tripos.
+    - exact assembly_prop_nats.
+  Defined.
+
+  Definition assembly_prop_weak_tripos_with_nats
+    : weak_tripos_with_nats
+    := preorder_tripos_with_nats_completion
+         assembly_prop_preorder_tripos_with_nats.
 End CartesianLogic.

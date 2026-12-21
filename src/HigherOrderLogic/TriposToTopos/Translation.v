@@ -55,9 +55,7 @@ Require Import HigherOrderLogic.HOLFunctions.
 Local Open Scope hol.
 
 Section TriposToToposTranslation.
-  Context (H : weak_tripos_with_nats).
-
-  Let B : UU := (ty H)%hd.
+  Context (B : UU).
 
   (** * 1. Syntactic translation of types *)
   Definition TyF_to_Ty
@@ -236,7 +234,7 @@ Section TriposToToposTranslation.
     := (tripos_to_topos_eq A) [ ⟨ t₁ , t₂ ⟩ ].
              
   Notation "t₁ ~ t₂" := (tripos_to_topos_tm_eq t₁ t₂) : hol.
-
+              
   (** ** 3.2. Inductive natural numbers *)
   Definition contains_zero_Form
     : @Form B (ℙ ℕ)
@@ -405,4 +403,190 @@ Section TriposToToposTranslation.
     - (* FunEq *)
       exact (⟨ TmF_to_Tm x , TmF_to_Tm y ⟩ ∈ TmF_to_Tm f).
   Defined.
+
+  Lemma TmF_to_Tm_var
+        (Γ : TyF B)
+    : TmF_to_Tm (var Γ)%holF = var _.
+  Proof.
+    apply idpath.
+  Qed.
+
+  Lemma TmF_to_Tm_subst
+        {Γ Δ A : TyF B}
+        (s : TmF Γ Δ)
+        (t : TmF Δ A)
+    : TmF_to_Tm (SubstTmF s t)%holF = (TmF_to_Tm t) [ TmF_to_Tm s ]tm.
+  Proof.
+    revert t.
+    use setquotunivprop'.
+    {
+      intro.
+      apply setproperty.
+    }
+    intro t.
+    revert s.
+    use setquotunivprop'.
+    {
+      intro.
+      apply setproperty.
+    }
+    intro s.
+    apply idpath.
+  Qed.
+
+  Lemma TmF_to_Tm_TT
+        (Γ : TyF B)
+    : TmF_to_Tm (TTTmF Γ) = TTTm _.
+  Proof.
+    apply idpath.
+  Qed.
+
+  Lemma TmF_to_Tm_pr1
+        {Γ A₁ A₂ : TyF B}
+        (t : TmF Γ (A₁ ×h A₂)%holF)
+    : TmF_to_Tm (Pr1TmF t) = π₁ (TmF_to_Tm t).
+  Proof.
+    revert t.
+    use setquotunivprop'.
+    {
+      intro.
+      apply setproperty.
+    }
+    intro t.
+    simpl.
+    apply idpath.
+  Qed.
+
+  Lemma TmF_to_Tm_pr2
+        {Γ A₁ A₂ : TyF B}
+        (t : TmF Γ (A₁ ×h A₂)%holF)
+    : TmF_to_Tm (Pr2TmF t) = π₂ (TmF_to_Tm t).
+  Proof.
+    revert t.
+    use setquotunivprop'.
+    {
+      intro.
+      apply setproperty.
+    }
+    intro t.
+    simpl.
+    apply idpath.
+  Qed.
+
+  Lemma TmF_to_Tm_pair
+        {Γ A₁ A₂ : TyF B}
+        (t₁ : TmF Γ A₁)
+        (t₂ : TmF Γ A₂)
+    : TmF_to_Tm (PairTmF t₁ t₂) = ⟨ TmF_to_Tm t₁ , TmF_to_Tm t₂ ⟩.
+  Proof.
+    revert t₁.
+    use setquotunivprop'.
+    {
+      intro.
+      apply setproperty.
+    }
+    intro t₁.
+    revert t₂.
+    use setquotunivprop'.
+    {
+      intro.
+      apply setproperty.
+    }
+    intro t₂.
+    simpl.
+    apply idpath.
+  Qed.
+
+  Lemma TmF_to_Tm_Zero
+        (Γ : TyF B)
+    : TmF_to_Tm (ZeroTmF Γ) = ZeroTm _.
+  Proof.
+    apply idpath.
+  Qed.
+
+  Lemma TmF_to_Tm_Succ
+        {Γ : TyF B}
+        (t : TmF Γ ℕ%holF)
+    : TmF_to_Tm (SuccTmF t) = SuccTm (TmF_to_Tm t).
+  Proof.
+    revert t.
+    use setquotunivprop'.
+    {
+      intro.
+      apply setproperty.
+    }
+    intro t.
+    simpl.
+    apply idpath.
+  Qed.
+
+  Proposition tripos_to_topos_Form_subst
+              {Γ Δ : TyF B}
+              (φ : FormF Δ)
+              (s : TmF Γ Δ)
+    : tripos_to_topos_Form (φ [ s ])%holF
+      =
+      (tripos_to_topos_Form φ) [ TmF_to_Tm s ].
+  Proof.
+    revert Γ s.
+    induction φ as [ Δ | Δ
+                   | Δ φ IHφ ψ IHψ | Δ φ IHφ ψ IHψ  | Δ φ IHφ ψ IHψ
+                   | Δ A φ IHφ | Δ A φ IHφ
+                   | Δ A t₁ t₂
+                   | Δ A t₁ t₂
+                   | Δ A₁ A₂ f x y ] ; intros Γ s.
+    - cbn.
+      apply idpath.
+    - cbn.
+      apply idpath.
+    - simpl.
+      rewrite IHφ, IHψ.
+      apply idpath.
+    - simpl.
+      rewrite IHφ, IHψ.
+      apply idpath.
+    - simpl.
+      rewrite IHφ, IHψ.
+      apply idpath.
+    - simpl.
+      rewrite IHφ.
+      apply maponpaths.
+      rewrite <- subst_Form_comp.
+      rewrite Pr2Tm_Subst.
+      rewrite Id_SubstTm.
+      rewrite PairPr2Tm.
+      rewrite TmF_to_Tm_pair.
+      rewrite TmF_to_Tm_pr2.
+      rewrite TmF_to_Tm_var.
+      rewrite TmF_to_Tm_subst.
+      rewrite TmF_to_Tm_pr1.
+      rewrite TmF_to_Tm_var.
+      apply idpath.
+    - simpl.
+      rewrite IHφ.
+      apply maponpaths.
+      rewrite <- subst_Form_comp.
+      rewrite Pr2Tm_Subst.
+      rewrite Id_SubstTm.
+      rewrite PairPr2Tm.
+      rewrite TmF_to_Tm_pair.
+      rewrite TmF_to_Tm_pr2.
+      rewrite TmF_to_Tm_var.
+      rewrite TmF_to_Tm_subst.
+      rewrite TmF_to_Tm_pr1.
+      rewrite TmF_to_Tm_var.
+      apply idpath.
+    - simpl.
+      rewrite <- subst_Form_comp.
+      rewrite !TmF_to_Tm_subst.
+      rewrite PairTm_Subst.
+      apply idpath.
+    - simpl.
+      rewrite !TmF_to_Tm_subst.
+      apply idpath.
+    - simpl.
+      rewrite !TmF_to_Tm_subst.
+      rewrite PairTm_Subst.
+      apply idpath.
+  Qed.
 End TriposToToposTranslation.

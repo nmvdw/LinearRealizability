@@ -313,7 +313,7 @@ Section Externalisation.
            cbn ;
            apply idpath).
   Defined.
-      
+
   Definition externalisation_psfunctor
     : psfunctor
         (strict_bicat_of_internal_cat PB)

@@ -1035,3 +1035,14 @@ Inductive Prf {B : UU} : ∏ {Γ : Ty B}, Form Γ → Form Γ → UU :=
                    R [ ⟨ Tm_sub_pr_4_4 , Tm_sub_pr_4_2 ⟩ ])))).
 
 Notation " Δ ⊢ φ" := (Prf Δ φ) : hol.
+
+Proposition eq_to_Prf
+            {B : UU}
+            {Γ : Ty B}
+            {φ ψ : Form Γ}
+            (p : φ = ψ)
+  : φ ⊢ ψ.
+Proof.
+  induction p.
+  apply Hyp.
+Qed.

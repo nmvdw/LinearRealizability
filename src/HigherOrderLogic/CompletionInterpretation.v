@@ -51,7 +51,7 @@ Section CompletionInterpretation.
         (hyperdoctrine_formula_disp_cat Hc)
     := hyperdoctrine_completion_disp_cat_functor
          (hyperdoctrine_formula_disp_cat H)
-         (locally_propositional_preorder_hyperdoctrine H) .
+         (locally_propositional_preorder_hyperdoctrine H).
 
   (** * 1. Interpretation of terms in the completion *)
   Proposition interpret_tm_completion
@@ -77,11 +77,11 @@ Section CompletionInterpretation.
       =
       interpret_form_weak_tripos Hc J φ.
   Proof.
-    induction φ as [ Γ₂ | Γ₂
-                   | Γ₂ φ IHφ ψ IHψ | Γ₂ φ IHφ ψ IHψ  | Γ₂ φ IHφ ψ IHψ
-                   | Γ₂ A φ IHφ | Γ₂ A φ IHφ
-                   | Γ₂ A t₁ t₂
-                   | Γ₂ A t₁ t₂ ].
+    induction φ as [ Γ | Γ
+                   | Γ φ IHφ ψ IHψ | Γ φ IHφ ψ IHψ  | Γ φ IHφ ψ IHψ
+                   | Γ A φ IHφ | Γ A φ IHφ
+                   | Γ A t₁ t₂
+                   | Γ A t₁ t₂ ].
     - etrans.
       {
         apply to_completion_truth.

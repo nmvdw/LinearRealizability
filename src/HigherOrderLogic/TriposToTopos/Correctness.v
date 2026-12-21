@@ -71,11 +71,11 @@ Section TriposToToposHOL.
               {Γ A₁ A₂ : TyF B}
               (t₁ : TmF Γ A₁)
               (t₂ : TmF Γ A₂)
-    : interpret_tm_weak_tripos H I ⟨ TmF_to_Tm H t₁ , TmF_to_Tm H t₂ ⟩%hol
+    : interpret_tm_weak_tripos H I ⟨ TmF_to_Tm B t₁ , TmF_to_Tm B t₂ ⟩%hol
       =
-      ⟨ interpret_tm_weak_tripos H I (TmF_to_Tm H t₁)
+      ⟨ interpret_tm_weak_tripos H I (TmF_to_Tm B t₁)
         ,
-        interpret_tm_weak_tripos H I (TmF_to_Tm H t₂) ⟩%hd.
+        interpret_tm_weak_tripos H I (TmF_to_Tm B t₂) ⟩%hd.
   Proof.
     revert t₁.
     use setquotunivprop'.
@@ -214,7 +214,7 @@ Section TriposToToposHOL.
 
   (** * 3. Interpretation of inductive natural numbers *)
   Proposition interpret_weak_tripos_is_inductive
-    : interpret_form_weak_tripos H I (is_inductive_Form H)
+    : interpret_form_weak_tripos H I (is_inductive_Form B)
       =
       is_inductive_nat N. 
   Proof.
@@ -228,11 +228,11 @@ Section TriposToToposHOL.
   (** * 4. Interpretation of subobjects *)
   Proposition interpret_weak_tripos_is_subobject_power_set_def_Form
               {A : TyF B}
-              (φ : Form (TyF_to_Ty H A))
+              (φ : Form (TyF_to_Ty B A))
               (Hφ : interpret_form_weak_tripos H I φ
                     =
                     (tm_var (interpret_ty_tripos_to_topos H A) ~ tm_var _))
-    : interpret_form_weak_tripos H I (is_subobject_power_set_def_Form H φ)
+    : interpret_form_weak_tripos H I (is_subobject_power_set_def_Form B φ)
       =
       is_subobject_power_set_def_law (interpret_ty_tripos_to_topos H A).
   Proof.
@@ -252,14 +252,14 @@ Section TriposToToposHOL.
 
   Proposition interpret_weak_tripos_is_subobject_power_set_eq_Form
               {A : TyF B}
-              (φ : Form (TyF_to_Ty H A))
+              (φ : Form (TyF_to_Ty B A))
               (Γ := interpret_ty_tripos_to_topos H A ×h interpret_ty_tripos_to_topos H A)
-              (Hφ' : (interpret_form_weak_tripos H I (tripos_to_topos_eq H A)
+              (Hφ' : (interpret_form_weak_tripos H I (tripos_to_topos_eq B A)
                       ∧
                       (interpret_form_weak_tripos H I φ) [ π₁ (tm_var Γ) ])
                      =
                      (π₁ (tm_var Γ) ~ π₂ (tm_var Γ)))
-    : interpret_form_weak_tripos H I (is_subobject_power_set_eq_Form H φ)
+    : interpret_form_weak_tripos H I (is_subobject_power_set_eq_Form B φ)
       =
       is_subobject_power_set_eq_law (interpret_ty_tripos_to_topos H A).
   Proof.
@@ -271,10 +271,10 @@ Section TriposToToposHOL.
       apply curry_eq.
     }
     apply maponpaths_2.
-    pose (Ξ := ((ℙ (TyF_to_Ty H A) ×h TyF_to_Ty H A) ×h TyF_to_Ty H A)%hol).
-    pose (Γ' := (ℙ%weak_tripos (interpret_ty_weak_tripos H I (TyF_to_Ty H A))
-                 ×h interpret_ty_weak_tripos H I (TyF_to_Ty H A))
-                 ×h interpret_ty_weak_tripos H I (TyF_to_Ty H A)).
+    pose (Ξ := ((ℙ (TyF_to_Ty B A) ×h TyF_to_Ty B A) ×h TyF_to_Ty B A)%hol).
+    pose (Γ' := (ℙ%weak_tripos (interpret_ty_weak_tripos H I (TyF_to_Ty B A))
+                 ×h interpret_ty_weak_tripos H I (TyF_to_Ty B A))
+                 ×h interpret_ty_weak_tripos H I (TyF_to_Ty B A)).
     refine (_ @ maponpaths (λ z, z [ ⟨ π₂ (π₁ (tm_var Γ')) , π₂ (tm_var Γ') ⟩ ]) Hφ' @ _).
     - hypersimplify.
       refine (!_).
@@ -310,17 +310,17 @@ Section TriposToToposHOL.
   
   Proposition interpret_weak_tripos_is_subobject_power_set_Form
               {A : TyF B}
-              (φ : Form (TyF_to_Ty H A))
+              (φ : Form (TyF_to_Ty B A))
               (Hφ : interpret_form_weak_tripos H I φ
                     =
                     (tm_var (interpret_ty_tripos_to_topos H A) ~ tm_var _))
               (Γ := interpret_ty_tripos_to_topos H A ×h interpret_ty_tripos_to_topos H A)
-              (Hφ' : (interpret_form_weak_tripos H I (tripos_to_topos_eq H A)
+              (Hφ' : (interpret_form_weak_tripos H I (tripos_to_topos_eq B A)
                       ∧
                       (interpret_form_weak_tripos H I φ) [ π₁ (tm_var Γ) ])
                      =
                      (π₁ (tm_var Γ) ~ π₂ (tm_var Γ)))
-    : interpret_form_weak_tripos H I (is_subobject_power_set_Form H φ)
+    : interpret_form_weak_tripos H I (is_subobject_power_set_Form B φ)
       =
       is_subobject_power_set (interpret_ty_tripos_to_topos H A).
   Proof.
@@ -342,7 +342,7 @@ Section TriposToToposHOL.
 
   Proposition interpret_weak_tripos_power_set_eq
               (A : TyF B)
-    : interpret_form_weak_tripos H I (tripos_to_topos_power_set_eq H (TyF_to_Ty H A))
+    : interpret_form_weak_tripos H I (tripos_to_topos_power_set_eq B (TyF_to_Ty B A))
       =
       equal_subobject_power_set (interpret_ty_tripos_to_topos _ _).
   Proof.
@@ -357,11 +357,11 @@ Section TriposToToposHOL.
   Proposition interpret_weak_tripos_dom_defined_function_Form
               {A₁ : TyF B}
               (A₂ : TyF B)
-              (φ : Form (TyF_to_Ty H A₁))
+              (φ : Form (TyF_to_Ty B A₁))
               (Hφ : interpret_form_weak_tripos H I φ
                     =
                     (tm_var (interpret_ty_tripos_to_topos H A₁) ~ tm_var _))
-    : interpret_form_weak_tripos H I (dom_defined_function_Form H A₂ φ)
+    : interpret_form_weak_tripos H I (dom_defined_function_Form B A₂ φ)
       =
       exp_partial_setoid_dom_defined_law
         (interpret_ty_tripos_to_topos H A₁)
@@ -385,11 +385,11 @@ Section TriposToToposHOL.
   Proposition interpret_weak_tripos_cod_defined_function_Form
               (A₁ : TyF B)
               {A₂ : TyF B}
-              (ψ : Form (TyF_to_Ty H A₂))
+              (ψ : Form (TyF_to_Ty B A₂))
               (Hψ : interpret_form_weak_tripos H I ψ
                     =
                     (tm_var (interpret_ty_tripos_to_topos H A₂) ~ tm_var _))
-    : interpret_form_weak_tripos H I (cod_defined_function_Form H A₁ ψ)
+    : interpret_form_weak_tripos H I (cod_defined_function_Form B A₁ ψ)
       =
       exp_partial_setoid_cod_defined_law
         (interpret_ty_tripos_to_topos H A₁)
@@ -412,21 +412,21 @@ Section TriposToToposHOL.
 
   Proposition interpret_weak_tripos_eq_defined_function_Form
               {A₁ A₂ : TyF B}
-              {φ : Form (TyF_to_Ty H A₁)}
-              {ψ : Form (TyF_to_Ty H A₂)}
+              {φ : Form (TyF_to_Ty B A₁)}
+              {ψ : Form (TyF_to_Ty B A₂)}
               (Γ₁ := interpret_ty_tripos_to_topos H A₁ ×h interpret_ty_tripos_to_topos H A₁)
-              (Hφ' : (interpret_form_weak_tripos H I (tripos_to_topos_eq H A₁)
+              (Hφ' : (interpret_form_weak_tripos H I (tripos_to_topos_eq B A₁)
                       ∧
                       (interpret_form_weak_tripos H I φ) [ π₁ (tm_var Γ₁) ])
                      =
                      (π₁ (tm_var Γ₁) ~ π₂ (tm_var _)))
               (Γ₂ := interpret_ty_tripos_to_topos H A₂ ×h interpret_ty_tripos_to_topos H A₂)
-              (Hψ' : (interpret_form_weak_tripos H I (tripos_to_topos_eq H A₂)
+              (Hψ' : (interpret_form_weak_tripos H I (tripos_to_topos_eq B A₂)
                       ∧
                       (interpret_form_weak_tripos H I ψ) [ π₁ (tm_var Γ₂) ])
                      =
                      (π₁ (tm_var Γ₂) ~ π₂ (tm_var _)))
-    : interpret_form_weak_tripos H I (eq_defined_function_Form H φ ψ)
+    : interpret_form_weak_tripos H I (eq_defined_function_Form B φ ψ)
       =
       exp_partial_setoid_eq_defined_law
         (interpret_ty_tripos_to_topos H A₁)
@@ -468,15 +468,15 @@ Section TriposToToposHOL.
 
   Proposition interpret_weak_tripos_unique_im_function_Form
               {A₁ A₂ : TyF B}
-              (φ : Form (TyF_to_Ty H A₁))
-              (ψ : Form (TyF_to_Ty H A₂))
+              (φ : Form (TyF_to_Ty B A₁))
+              (ψ : Form (TyF_to_Ty B A₂))
               (Γ₂ := interpret_ty_tripos_to_topos H A₂ ×h interpret_ty_tripos_to_topos H A₂)
-              (Hψ' : (interpret_form_weak_tripos H I (tripos_to_topos_eq H A₂)
+              (Hψ' : (interpret_form_weak_tripos H I (tripos_to_topos_eq B A₂)
                       ∧
                       (interpret_form_weak_tripos H I ψ) [ π₁ (tm_var Γ₂) ])
                      =
                      (π₁ (tm_var Γ₂) ~ π₂ (tm_var _)))
-    : interpret_form_weak_tripos H I (unique_im_function_Form H A₁ ψ)
+    : interpret_form_weak_tripos H I (unique_im_function_Form B A₁ ψ)
       =
       exp_partial_setoid_unique_im_law
         (interpret_ty_tripos_to_topos H A₁)
@@ -503,12 +503,12 @@ Section TriposToToposHOL.
 
   Proposition interpret_weak_tripos_im_exist_function_Form
               {A₁ A₂ : TyF B}
-              (φ : Form (TyF_to_Ty H A₁))
-              (ψ : Form (TyF_to_Ty H A₂))
+              (φ : Form (TyF_to_Ty B A₁))
+              (ψ : Form (TyF_to_Ty B A₂))
               (Hφ : interpret_form_weak_tripos H I φ
                     =
                     (tm_var (interpret_ty_tripos_to_topos H A₁) ~ tm_var _))
-    : interpret_form_weak_tripos H I (im_exist_function_Form H A₂ φ)
+    : interpret_form_weak_tripos H I (im_exist_function_Form B A₂ φ)
       =
       exp_partial_setoid_im_exists_law
         (interpret_ty_tripos_to_topos H A₁)
@@ -531,8 +531,8 @@ Section TriposToToposHOL.
 
   Proposition interpret_weak_tripos_is_function_Form
               {A₁ A₂ : TyF B}
-              {φ : Form (TyF_to_Ty H A₁)}
-              {ψ : Form (TyF_to_Ty H A₂)}
+              {φ : Form (TyF_to_Ty B A₁)}
+              {ψ : Form (TyF_to_Ty B A₂)}
               (Hφ : interpret_form_weak_tripos H I φ
                     =
                     (tm_var (interpret_ty_tripos_to_topos H A₁) ~ tm_var _))
@@ -540,18 +540,18 @@ Section TriposToToposHOL.
                     =
                     (tm_var (interpret_ty_tripos_to_topos H A₂) ~ tm_var _))
               (Γ₁ := interpret_ty_tripos_to_topos H A₁ ×h interpret_ty_tripos_to_topos H A₁)
-              (Hφ' : (interpret_form_weak_tripos H I (tripos_to_topos_eq H A₁)
+              (Hφ' : (interpret_form_weak_tripos H I (tripos_to_topos_eq B A₁)
                       ∧
                       (interpret_form_weak_tripos H I φ) [ π₁ (tm_var Γ₁) ])
                      =
                      (π₁ (tm_var Γ₁) ~ π₂ (tm_var _)))
               (Γ₂ := interpret_ty_tripos_to_topos H A₂ ×h interpret_ty_tripos_to_topos H A₂)
-              (Hψ' : (interpret_form_weak_tripos H I (tripos_to_topos_eq H A₂)
+              (Hψ' : (interpret_form_weak_tripos H I (tripos_to_topos_eq B A₂)
                       ∧
                       (interpret_form_weak_tripos H I ψ) [ π₁ (tm_var Γ₂) ])
                      =
                      (π₁ (tm_var Γ₂) ~ π₂ (tm_var _)))
-    : interpret_form_weak_tripos H I (is_function_Form H φ ψ)
+    : interpret_form_weak_tripos H I (is_function_Form B φ ψ)
       =
       @exp_partial_setoid_is_function
          _
@@ -595,7 +595,7 @@ Section TriposToToposHOL.
               (A₁ A₂ : TyF B)
     : interpret_form_weak_tripos
         H I
-        (tripos_to_topos_function_eq H (TyF_to_Ty H A₁) (TyF_to_Ty H A₂)%hol)
+        (tripos_to_topos_function_eq B (TyF_to_Ty B A₁) (TyF_to_Ty B A₂)%hol)
       =
       @exp_partial_setoid_eq
         _
@@ -613,15 +613,15 @@ Section TriposToToposHOL.
   Proposition interpret_tripos_to_topos_def_eq
               (A : TyF B)
               (Γ := interpret_ty_tripos_to_topos H A ×h interpret_ty_tripos_to_topos H A)
-    : (interpret_form_weak_tripos H I (tripos_to_topos_def H A)
+    : (interpret_form_weak_tripos H I (tripos_to_topos_def B A)
        =
        (tm_var (interpret_ty_tripos_to_topos H A)
         ~
         tm_var (interpret_ty_tripos_to_topos H A)))
       ×
-      ((interpret_form_weak_tripos H I (tripos_to_topos_eq H A)
+      ((interpret_form_weak_tripos H I (tripos_to_topos_eq B A)
         ∧
-        (interpret_form_weak_tripos H I (tripos_to_topos_def H A)) [ π₁ (tm_var Γ) ])
+        (interpret_form_weak_tripos H I (tripos_to_topos_def B A)) [ π₁ (tm_var Γ) ])
        =
        (π₁ (tm_var Γ) ~ π₂ (tm_var Γ))).
   Proof.
@@ -792,7 +792,7 @@ Section TriposToToposHOL.
           apply maponpaths_2.
           pose (interpret_ty_weak_tripos
                   H I
-                  ((TyF_to_Ty H A₁ ×h TyF_to_Ty H A₂) ×h TyF_to_Ty H A₁ ×h TyF_to_Ty H A₂)%hol)
+                  ((TyF_to_Ty B A₁ ×h TyF_to_Ty B A₂) ×h TyF_to_Ty B A₁ ×h TyF_to_Ty B A₂)%hol)
             as Γ.
           refine (_ @ maponpaths
                         (λ z, z [ ⟨ π₁ (π₁ (tm_var Γ)) , π₁ (π₂ (tm_var Γ)) ⟩ ])
@@ -805,7 +805,7 @@ Section TriposToToposHOL.
           apply maponpaths.
           pose (interpret_ty_weak_tripos
                   H I
-                  ((TyF_to_Ty H A₁ ×h TyF_to_Ty H A₂) ×h TyF_to_Ty H A₁ ×h TyF_to_Ty H A₂)%hol)
+                  ((TyF_to_Ty B A₁ ×h TyF_to_Ty B A₂) ×h TyF_to_Ty B A₁ ×h TyF_to_Ty B A₂)%hol)
             as Γ.
           refine (_ @ maponpaths
                         (λ z, z [ ⟨ π₂ (π₁ (tm_var Γ)) , π₂ (π₂ (tm_var Γ)) ⟩ ])
@@ -878,7 +878,7 @@ Section TriposToToposHOL.
 
   Proposition interpret_tripos_to_topos_def
               (A : TyF B)
-    : interpret_form_weak_tripos H I (tripos_to_topos_def H A)
+    : interpret_form_weak_tripos H I (tripos_to_topos_def B A)
       =
       (tm_var (interpret_ty_tripos_to_topos H A)
        ~
@@ -890,9 +890,9 @@ Section TriposToToposHOL.
   Proposition interpret_tripos_to_topos_eq
               (A : TyF B)
               (Γ := interpret_ty_tripos_to_topos H A ×h interpret_ty_tripos_to_topos H A)
-    : (interpret_form_weak_tripos H I (tripos_to_topos_eq H A)
+    : (interpret_form_weak_tripos H I (tripos_to_topos_eq B A)
        ∧
-       (interpret_form_weak_tripos H I (tripos_to_topos_def H A)) [ π₁ (tm_var Γ) ])
+       (interpret_form_weak_tripos H I (tripos_to_topos_def B A)) [ π₁ (tm_var Γ) ])
       =
       (π₁ (tm_var Γ) ~ π₂ (tm_var Γ)).
   Proof.
@@ -903,7 +903,7 @@ Section TriposToToposHOL.
   Proposition interpret_tm_tripos_to_topos_weak_tripos_tm
               {Γ A : TyF B}
               (t : TmF Γ A)
-              (t' := interpret_tm_weak_tripos H I (TmF_to_Tm H t))
+              (t' := interpret_tm_weak_tripos H I (TmF_to_Tm B t))
     : (tm_var (interpret_ty_tripos_to_topos _ Γ) ~ tm_var _)
       ⊢
       (interpret_tm_tripos_to_topos H t)
@@ -952,7 +952,7 @@ Section TriposToToposHOL.
                     (hyperdoctrine_proof_subst
                        (interpret_tm_weak_tripos
                           H I
-                          (TmF_to_Tm H (setquotpr (RawTmF_eqrel A₁ A₂) t₁)))
+                          (TmF_to_Tm B (setquotpr (RawTmF_eqrel A₁ A₂) t₁)))
                        IHt₂)).
           hypersimplify.
           apply hyperdoctrine_hyp.
@@ -1095,9 +1095,9 @@ Section TriposToToposHOL.
   Proposition interpret_prf_tripos_to_topos
               {Γ : TyF B}
               (φ : FormF Γ)
-    : (interpret_form_weak_tripos H I (tripos_to_topos_def H Γ)
+    : (interpret_form_weak_tripos H I (tripos_to_topos_def B Γ)
        ∧
-       interpret_form_weak_tripos H I (tripos_to_topos_Form H φ))%hd
+       interpret_form_weak_tripos H I (tripos_to_topos_Form B φ))%hd
       =
       interpret_form_tripos_to_topos H φ.
   Proof.
@@ -1222,7 +1222,7 @@ Section TriposToToposHOL.
           rewrite conj_sym.
           rewrite (interpret_weak_tripos_to_topos_subst_Form
                      (π₁ (var _))%hol
-                     (tripos_to_topos_def H Γ)).
+                     (tripos_to_topos_def B Γ)).
           apply hyperdoctrine_hyp.
         * use weaken_right.
           apply hyperdoctrine_hyp.
@@ -1315,8 +1315,8 @@ Section TriposToToposHOL.
           apply hyperdoctrine_hyp.
     - simpl.
       hypersimplify.
-      pose (tm₁ := interpret_tm_weak_tripos H I (TmF_to_Tm H t₁)).
-      pose (tm₂ := interpret_tm_weak_tripos H I (TmF_to_Tm H t₂)).
+      pose (tm₁ := interpret_tm_weak_tripos H I (TmF_to_Tm B t₁)).
+      pose (tm₂ := interpret_tm_weak_tripos H I (TmF_to_Tm B t₂)).
       use hyperdoctrine_formula_eq.
       + use exists_intro.
         {
@@ -1458,8 +1458,8 @@ Section TriposToToposHOL.
     - simpl.
       unfold power_set_partial_setoid_in_form.
       hypersimplify.
-      pose (tm₁ := interpret_tm_weak_tripos H I (TmF_to_Tm H t₁)).
-      pose (tm₂ := interpret_tm_weak_tripos H I (TmF_to_Tm H t₂)).
+      pose (tm₁ := interpret_tm_weak_tripos H I (TmF_to_Tm B t₁)).
+      pose (tm₂ := interpret_tm_weak_tripos H I (TmF_to_Tm B t₂)).
       use hyperdoctrine_formula_eq.
       + use exists_intro.
         {
@@ -1579,9 +1579,9 @@ Section TriposToToposHOL.
     - simpl.
       unfold function_maps_form.
       hypersimplify.
-      pose (tmf := interpret_tm_weak_tripos H I (TmF_to_Tm H f)).
-      pose (tmx := interpret_tm_weak_tripos H I (TmF_to_Tm H x)).
-      pose (tmy := interpret_tm_weak_tripos H I (TmF_to_Tm H y)).
+      pose (tmf := interpret_tm_weak_tripos H I (TmF_to_Tm B f)).
+      pose (tmx := interpret_tm_weak_tripos H I (TmF_to_Tm B x)).
+      pose (tmy := interpret_tm_weak_tripos H I (TmF_to_Tm B y)).
       rewrite interpret_tripos_to_topos_def.
       use hyperdoctrine_formula_eq.
       + use exists_intro.
@@ -1726,9 +1726,9 @@ Section TriposToToposHOL.
   Proposition interpret_validity_tripos_to_topos
               {Γ : TyF B}
               {φ : FormF Γ}
-              (p : interpret_form_weak_tripos H I (tripos_to_topos_def H Γ)
+              (p : interpret_form_weak_tripos H I (tripos_to_topos_def B Γ)
                    ⊢
-                   interpret_form_weak_tripos H I (tripos_to_topos_Form H φ))
+                   interpret_form_weak_tripos H I (tripos_to_topos_Form B φ))
     : H ⊨ φ.
   Proof.
     use per_subobject_mor_law_over_id.
@@ -1742,7 +1742,7 @@ Section TriposToToposHOL.
   Proposition tripos_to_topos_soundness
               {Γ : TyF B}
               {φ : FormF Γ}
-              (p : H ⊨_{I} (tripos_to_topos_def H Γ ⇒ tripos_to_topos_Form H φ)%hol)
+              (p : H ⊨_{I} (tripos_to_topos_def B Γ ⇒ tripos_to_topos_Form B φ)%hol)
     : H ⊨ φ.
   Proof.
     use interpret_validity_tripos_to_topos.
@@ -1762,7 +1762,7 @@ Section TriposToToposHOL.
               {Γ : TyF B}
               {φ : FormF Γ}
               (p : H ⊨ φ)
-    : H ⊨_{I} (tripos_to_topos_def H Γ ⇒ tripos_to_topos_Form H φ)%hol.
+    : H ⊨_{I} (tripos_to_topos_def B Γ ⇒ tripos_to_topos_Form B φ)%hol.
   Proof.
     apply from_per_subobject_mor_law_over_id in p.
     simpl in p.

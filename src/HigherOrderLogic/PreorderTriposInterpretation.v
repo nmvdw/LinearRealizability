@@ -27,6 +27,7 @@ Require Import UniMath.CategoryTheory.DisplayedCats.Core.
 Require Import UniMath.CategoryTheory.Hyperdoctrines.Hyperdoctrine.
 Require Import UniMath.CategoryTheory.Hyperdoctrines.HyperdoctrineNat.
 Require Import UniMath.CategoryTheory.Hyperdoctrines.FirstOrderHyperdoctrine.
+Require Import UniMath.CategoryTheory.Hyperdoctrines.PreorderHyperdoctrineSubst.
 Require Import UniMath.CategoryTheory.Hyperdoctrines.Tripos.
 
 Require Import HigherOrderLogic.HOL.
@@ -169,6 +170,136 @@ Section PreorderTriposInterpretation.
          exact interpret_TmEq_preorder_tripos).
   Defined.
 
+  Proposition interpret_id_tm_preorder_tripos
+              (Γ : Ty B)
+    : interpret_tm_preorder_tripos (IdTm Γ) = tm_var _.
+  Proof.
+    cbn.
+    apply idpath.
+  Qed.
+
+  Proposition interpret_subst_tm_preorder_tripos
+              {Γ₁ Γ₂ Γ₃ : Ty B}
+              (t₁ : Tm Γ₁ Γ₂)
+              (t₂ : Tm Γ₂ Γ₃)
+    : interpret_tm_preorder_tripos (SubstTm t₁ t₂)
+      =
+      (interpret_tm_preorder_tripos t₂) [ interpret_tm_preorder_tripos t₁ ]tm.
+  Proof.
+    revert t₁.
+    use setquotunivprop'.
+    {
+      intro.
+      apply homset_property.
+    }
+    intro t₁.
+    revert t₂.
+    use setquotunivprop'.
+    {
+      intro.
+      apply homset_property.
+    }
+    intro t₂.
+    simpl.
+    apply idpath.
+  Qed.
+
+  Proposition interpret_tt_tm_preorder_tripos
+              (Γ : Ty B)
+    : interpret_tm_preorder_tripos (TTTm Γ) = !!.
+  Proof.
+    cbn.
+    apply idpath.
+  Qed.
+
+  Proposition interpret_pair_tm_preorder_tripos
+              {Γ A₁ A₂ : Ty B}
+              (t₁ : Tm Γ A₁)
+              (t₂ : Tm Γ A₂)
+    : interpret_tm_preorder_tripos (PairTm t₁ t₂)
+      =
+      ⟨ interpret_tm_preorder_tripos t₁ , interpret_tm_preorder_tripos t₂ ⟩.
+  Proof.
+    revert t₁.
+    use setquotunivprop'.
+    {
+      intro.
+      apply homset_property.
+    }
+    intro t₁.
+    revert t₂.
+    use setquotunivprop'.
+    {
+      intro.
+      apply homset_property.
+    }
+    intro t₂.
+    simpl.
+    apply idpath.
+  Qed.
+
+  Proposition interpret_pr1_tm_preorder_tripos
+              {Γ A₁ A₂ : Ty B}
+              (t : Tm Γ (A₁ ×h A₂)%hol)
+    : interpret_tm_preorder_tripos (Pr1Tm t)
+      =
+      π₁ (interpret_tm_preorder_tripos t).
+  Proof.
+    revert t.
+    use setquotunivprop'.
+    {
+      intro.
+      apply homset_property.
+    }
+    intro t.
+    simpl.
+    apply idpath.
+  Qed.
+
+  Proposition interpret_pr2_tm_preorder_tripos
+              {Γ A₁ A₂ : Ty B}
+              (t : Tm Γ (A₁ ×h A₂)%hol)
+    : interpret_tm_preorder_tripos (Pr2Tm t)
+      =
+      π₂ (interpret_tm_preorder_tripos t).
+  Proof.
+    revert t.
+    use setquotunivprop'.
+    {
+      intro.
+      apply homset_property.
+    }
+    intro t.
+    simpl.
+    apply idpath.
+  Qed.
+
+  Proposition interpret_zero_tm_preorder_tripos
+              (Γ : Ty B)
+    : interpret_tm_preorder_tripos (ZeroTm Γ) = hd_nats_z_pre N _.
+  Proof.
+    cbn.
+    apply idpath.
+  Qed.
+
+  Proposition interpret_succ_tm_preorder_tripos
+              {Γ : Ty B}
+              (t : Tm Γ ℕ%hol)
+    : interpret_tm_preorder_tripos (SuccTm t)
+      =
+      hd_nats_s_pre N (interpret_tm_preorder_tripos t).
+  Proof.
+    revert t.
+    use setquotunivprop'.
+    {
+      intro.
+      apply homset_property.
+    }
+    intro t.
+    simpl.
+    apply idpath.
+  Qed.
+
   (** * 3. Interpretation of formulas *)
   Definition interpret_form_preorder_tripos
              {Γ : Ty B}
@@ -194,6 +325,126 @@ Section PreorderTriposInterpretation.
                                         ,
                                         interpret_tm_preorder_tripos t₂ ⟩ ]).
   Defined.
+
+  Proposition interpret_subst_form_preorder_tripos
+              (sH : first_order_preorder_hyperdoctrine_subst_law H)
+              {Γ₁ Γ₂ : Ty B}
+              (s : Tm Γ₁ Γ₂)
+              (φ : Form Γ₂)
+    : interpret_form_preorder_tripos (subst_Form s φ)
+      =
+      (interpret_form_preorder_tripos φ) [ interpret_tm_preorder_tripos s ].
+  Proof.
+    revert Γ₁ s.
+    induction φ as [ Γ₂ | Γ₂
+                   | Γ₂ φ IHφ ψ IHψ | Γ₂ φ IHφ ψ IHψ  | Γ₂ φ IHφ ψ IHψ
+                   | Γ₂ A φ IHφ | Γ₂ A φ IHφ
+                   | Γ₂ A t₁ t₂
+                   | Γ₂ A t₁ t₂ ] ;
+      intros Γ₁ s.
+    - (* ⊤ *)
+      cbn.
+      refine (!_).
+      apply (first_order_preorder_hyperdoctrine_truth_subst sH).
+    - (* ⊥ *)
+      cbn.
+      refine (!_).
+      apply (first_order_preorder_hyperdoctrine_false_subst sH).
+    - (* ∧ *)
+      simpl.
+      refine (!_).
+      rewrite IHφ, IHψ.
+      apply (first_order_preorder_hyperdoctrine_conj_subst sH).
+    - (* ∨ *)
+      simpl.
+      refine (!_).
+      rewrite IHφ, IHψ.
+      apply (first_order_preorder_hyperdoctrine_disj_subst sH).
+    - (* ⇒ *)
+      simpl.
+      refine (!_).
+      rewrite IHφ, IHψ.
+      apply (first_order_preorder_hyperdoctrine_impl_subst sH).
+    - (* ∀h *)
+      simpl.
+      specialize (IHφ (Γ₁ ×h A) ⟨ s [ π₁ (var _) ]tm , π₂ (var _) ⟩)%hol.
+      rewrite IHφ.
+      clear IHφ.
+      revert s.
+      use setquotunivprop'.
+      {
+        intro.
+        apply (isaset_preorder_hyperdoctrine_form sH).
+      }
+      intro s.
+      refine (!_).
+      apply (first_order_preorder_hyperdoctrine_forall_subst sH).
+    - (* ∃h *)
+      simpl.
+      specialize (IHφ (Γ₁ ×h A) ⟨ s [ π₁ (var _) ]tm , π₂ (var _) ⟩)%hol.
+      rewrite IHφ.
+      clear IHφ.
+      revert s.
+      use setquotunivprop'.
+      {
+        intro.
+        apply (isaset_preorder_hyperdoctrine_form sH).
+      }
+      intro s.
+      refine (!_).
+      apply (first_order_preorder_hyperdoctrine_exists_subst sH).
+    - (* ≡ *)
+      revert s.
+      use setquotunivprop'.
+      {
+        intro.
+        apply (isaset_preorder_hyperdoctrine_form sH).
+      }
+      intro s.
+      revert t₁.
+      use setquotunivprop'.
+      {
+        intro.
+        apply (isaset_preorder_hyperdoctrine_form sH).
+      }
+      intro t₁.
+      revert t₂.
+      use setquotunivprop'.
+      {
+        intro.
+        apply (isaset_preorder_hyperdoctrine_form sH).
+      }
+      intro t₂.
+      simpl.
+      refine (!_).
+      apply (first_order_preorder_hyperdoctrine_equal_subst sH).
+    - (* ∈ *)
+      revert s.
+      use setquotunivprop'.
+      {
+        intro.
+        apply (isaset_preorder_hyperdoctrine_form sH).
+      }
+      intro s.
+      revert t₁.
+      use setquotunivprop'.
+      {
+        intro.
+        apply (isaset_preorder_hyperdoctrine_form sH).
+      }
+      intro t₁.
+      revert t₂.
+      use setquotunivprop'.
+      {
+        intro.
+        apply (isaset_preorder_hyperdoctrine_form sH).
+      }
+      intro t₂.
+      simpl.
+      rewrite (first_order_preorder_hyperdoctrine_comp_subst sH).
+      rewrite hyperdoctrine_pair_subst.
+      apply idpath.
+  Qed.
 
   Definition preorder_tripos_nats_validity
              {Γ : Ty B}

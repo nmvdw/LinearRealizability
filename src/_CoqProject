@@ -25,8 +25,11 @@ SplitFibration/BinProductSplitFib.v
 SplitFibration/TwoCatSplitDispSetCat.v
 SplitFibration/BicatSplitDispSetCat.v
 SplitFibration/Externalisation.v
+InternalCategories/PreorderInternalCat.v
+SplitFibration/UniformFamilies.v
 
 HigherOrderLogic/HOL.v
+HigherOrderLogic/SyntacticWeakTripos.v
 HigherOrderLogic/HOLFunctions.v
 HigherOrderLogic/WeakTriposInterpretation.v
 HigherOrderLogic/PreorderTriposInterpretation.v
@@ -35,6 +38,10 @@ HigherOrderLogic/TriposToTopos/Translation.v
 HigherOrderLogic/TriposToTopos/Interpretation.v
 HigherOrderLogic/TriposToTopos/Correctness.v
 HigherOrderLogic/Statements.v
+HigherOrderLogic/Examples/HeytingValuedHOL.v
+HigherOrderLogic/Examples/FilterHOL.v
+HigherOrderLogic/Examples/AssembliesHOL.v
+HigherOrderLogic/Examples/RealizabilityHOL.v
 
 Types/LinearCompCat.v
 

@@ -4,6 +4,7 @@
  to the language of triposes is also included. The statement of interests are
  - Law of excluded middle
  - Markov's principle
+ - Axiom of countable choice
 
  *)
 Require Import UniMath.MoreFoundations.All.
@@ -43,9 +44,26 @@ Section Statements.
        (∀h ((decidable_Form ℕ) [ φ ]
             ⇒ ¬(¬(witnessed_Form ℕ) [ φ ])
             ⇒ (witnessed_Form ℕ) [ φ ])).
-End Statements.
 
-#[global] Opaque is_inductive_Form is_subobject_power_set_Form is_function_Form.
+  Definition total_rel_Form {b : B} : FormF (ℙ (ℕ ×h BaseF b))
+    := let φ := π₁ (π₁ (var ((ℙ (ℕ ×h BaseF b) ×h ℕ) ×h BaseF b))) in
+       let n := π₂ (π₁ (var ((ℙ (ℕ ×h BaseF b) ×h ℕ) ×h BaseF b))) in
+       let y := π₂ (var ((ℙ (ℕ ×h BaseF b) ×h ℕ) ×h BaseF b)) in
+       (∀h (∃h (⟨ n , y ⟩ ∈ φ))).
+
+  Definition agrees_rel_Form (b : B) : FormF (ℙ (ℕ ×h BaseF b) ×h (ℕ ⟶ BaseF b))
+    := let Γ := ((ℙ (ℕ ×h BaseF b) ×h (ℕ ⟶ BaseF b)) ×h ℕ) ×h BaseF b in
+       let φ := π₁ (π₁ (π₁ (var Γ))) in
+       let f := π₂ (π₁ (π₁ (var Γ))) in
+       let n := π₂ (π₁ (var Γ)) in
+       let y := π₂ (var Γ) in
+       (∀h (∀h (FunEq f n y ⇒ ⟨ n , y ⟩ ∈ φ))).
+  
+  Definition countable_choice_Form (b : B) : FormF (𝟙 : TyF B)
+    := (∀h (total_rel_Form [ π₂ (var _) ]
+            ⇒
+            ∃h ((agrees_rel_Form b) [ ⟨ π₂ (π₁ (var _)) , π₂ (var _) ⟩ ]))).
+End Statements.
 
 Section Translations.
   Context (H : weak_tripos_with_nats).
@@ -59,4 +77,7 @@ Section Translations.
   
   Definition markov_tripos : Form (𝟙 : Ty B)
     := tripos_to_topos_Form _ (markov_Form B).
+
+  Definition countable_choice_tripos (b : B) : Form (𝟙 : Ty B)
+    := tripos_to_topos_Form _ (countable_choice_Form B b).
 End Translations.
